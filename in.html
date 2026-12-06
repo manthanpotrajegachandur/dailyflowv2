@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Flow</title>
+    <link rel="stylesheet" href="sty.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">D<span>F</span>.</h2>
+        <p class="side-label">WORKSPACE</p>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-btn" data-page="tasks">▤ My Tasks</button>
+            <button class="nav-btn" data-page="habits">◈ My Habits</button>
+            <button class="nav-btn" data-page="garden">✿ My Garden</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">D</div>
+                <div>
+                    <strong>My Space</strong>
+                    <small>Personal workspace</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <div>
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="date" id="today"></div>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome glass">
+                <div>
+                    <span class="tag">YOUR DAILY FLOW</span>
+                    <h2>Make today <span>count.</span></h2>
+                    <p>Small actions. Consistent progress. Better days.</p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card glass">
+                    <span>Tasks completed</span>
+                    <h2 id="dash-tasks">0</h2>
+                    <small>Today's progress</small>
+                </div>
+
+                <div class="stat-card glass">
+                    <span>Active habits</span>
+                    <h2 id="dash-habits">0</h2>
+                    <small>Your daily routines</small>
+                </div>
+
+                <div class="stat-card glass">
+                    <span>Current streak</span>
+                    <h2 id="dash-streak">0</h2>
+                    <small>Days of consistency</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel glass">
+                    <div class="panel-heading">
+                        <h3>Today's Tasks</h3>
+                        <button class="text-btn" onclick="showPage('tasks')">View all →</button>
+                    </div>
+                    <div id="dashboard-task-list" class="task-list"></div>
+                </div>
+
+                <div class="panel glass">
+                    <div class="panel-heading">
+                        <h3>Daily Progress</h3>
+                    </div>
+
+                    <div class="progress-circle" id="progress-circle">
+                        <div>
+                            <strong id="progress-number">0%</strong>
+                            <small>Completed</small>
+                        </div>
+                    </div>
+                    <p class="center muted">Keep moving forward.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TASKS -->
+
+        <section id="tasks" class="page">
+
+            <div class="panel glass">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p class="muted">Turn your plans into progress.</p>
+                    </div>
+                    <span class="tag">TASK MANAGER</span>
+                </div>
+
+                <form id="task-form" class="input-row">
+                    <input id="task-input" type="text"
+                        placeholder="What needs to be done?" required>
+                    <button class="primary-btn">+ Add Task</button>
+                </form>
+
+                <div class="filter-row">
+                    <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="pending">Pending</button>
+                    <button class="filter" data-filter="completed">Completed</button>
+                </div>
+
+                <div id="task-list" class="task-list"></div>
+
+            </div>
+
+        </section>
+
+        <!-- HABITS -->
+
+        <section id="habits" class="page">
+
+            <div class="panel glass">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Habits</h2>
+                        <p class="muted">Build consistency, one day at a time.</p>
+                    </div>
+                    <span class="tag">DAILY ROUTINE</span>
+                </div>
+
+                <form id="habit-form" class="input-row">
+                    <input id="habit-input" type="text"
+                        placeholder="Add a new habit..." required>
+                    <button class="primary-btn">+ Add Habit</button>
+                </form>
+
+                <div id="habit-list" class="habit-list"></div>
+
+            </div>
+
+        </section>
+
+        <!-- GARDEN -->
+
+        <section id="garden" class="page">
+
+            <div class="panel glass garden-panel">
+
+                <span class="tag">YOUR PROGRESS WORLD</span>
+                <h2>My Garden</h2>
+                <p class="muted">
+                    Every completed habit helps your garden grow.
+                </p>
+
+                <div class="garden-scene">
+                    <div id="garden-plant">🌱</div>
+                    <div class="ground"></div>
+                </div>
+
+                <h3 id="garden-level">Level 1 — New Beginning</h3>
+                <p id="garden-message" class="muted">
+                    Start completing your habits to grow your garden.
+                </p>
+
+                <div class="garden-progress">
+                    <div class="progress-bar">
+                        <div id="garden-fill"></div>
+                    </div>
+                    <small id="garden-count">0 habits completed</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>DAILY FLOW <span>•</span> BUILD YOUR OWN PROGRESS</footer>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
